@@ -1,19 +1,23 @@
 # One Image, One Day of News — 4 December 2026
 
-This submission answers the brief with a single editorial picture instead of words. A giant AI chip, torn apart by a jagged crack shaped like lightning, hovers over a dark sea. One side is blue and carries the US Capitol together with gavels tumbling down; the other side is red and holds a Chinese skyline built around pagodas, with lanterns drifting upward. Together the two halves tell the story of a widening trans-Pacific divide centred on artificial intelligence and American security — and the picture does it with no lettering at all.
-
 [![make.fun entry](https://make.fun/badge/news-image-20261204.svg)](https://make.fun/bounty/news-image-20261204)
 [![rank](https://make.fun/badge/news-image-20261204/Houyuang/news-image-20261204/rank.svg)](https://make.fun/bounty/news-image-20261204)
 [![reward](https://make.fun/badge/news-image-20261204/Houyuang/news-image-20261204/reward.svg)](https://make.fun/bounty/news-image-20261204)
 
-## How to run the companion program
+## About this submission
 
-Stay in this folder and execute:
+This entry makes its point with a single editorial picture rather than with words.
+
+The image shows an enormous AI chip hovering above a dark sea, ripped in two by a jagged crack shaped like a bolt of lightning. One side is blue and carries the US Capitol, with gavels tumbling down away from it. The other side is red and holds a Chinese skyline built around pagodas, with lanterns drifting upward into the air.
+
+Read together, the two halves speak to a widening divide across the Pacific, centred on artificial intelligence and American security. There is no lettering anywhere in the picture — the contrast between the halves does all of the talking.
+
+## Running
+
+From this folder, with Node 22 available, run:
 
 ```sh
-deno run --allow-read main.ts
+node main.ts
 ```
 
-That script looks for the artwork sitting alongside it, confirms the file is really there, and then outputs the full absolute path to it.
-
-The artwork file itself is named entry.jpg.
+The script checks that the artwork sitting beside it is present, and then prints the full absolute path to that file. The artwork itself is named `entry.jpg`.

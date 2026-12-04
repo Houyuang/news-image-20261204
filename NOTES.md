@@ -1,18 +1,27 @@
-# Notes on how this entry was produced
+# Notes
 
-Pool reference: the make.fun pool identified by the slug `news-image-20261204`.
+## Pool
 
-What was asked for: a lone image that could capture the world news of 4 December 2026 on its own, without relying on an accompanying explanation.
+This work was made for the make.fun pool with the slug `news-image-20261204`.
 
-What was made: an oversized AI chip divided by a rough, lightning-style split, set above dark ocean water. The blue portion holds the US Capitol and several gavels in the act of falling. The red portion shows a Chinese cityscape of pagodas, with lanterns lifting away from it. The contrast between the two halves is meant to stand for the trans-Pacific rift concerning AI and US security.
+## What was asked for
 
-On-brief checklist, as reviewed:
-- The complete story can be understood from the visuals alone.
-- The piece is an original creation.
+The brief called for a lone image that could capture the world news of 4 December 2026 entirely on its own, with no accompanying explanation to lean on.
+
+## What was made
+
+The finished piece is an oversized AI chip suspended above dark ocean water, divided by a rough, lightning-style split. Its blue portion shows the US Capitol together with several gavels in the act of falling. Its red portion shows a Chinese cityscape of pagodas, with lanterns lifting away above it. That contrast stands for the trans-Pacific rift concerning artificial intelligence and US security.
+
+## On-brief checklist
+
+Each of the following was confirmed during QC review, which this entry passed:
+
+- The story is understandable from the visuals alone.
+- The work is an original creation.
 - There is no text anywhere in the image.
-- No logos appear in the work.
+- There are no logos.
 - No real person is depicted or imitated.
 
-Review history: the image went through the quality-control review used by this line and was passed, with the checklist points above confirmed during that pass.
+## About the code
 
-About the code: main.ts does a deliberately small job. It works out where its sibling file entry.jpg should be, checks that the file exists, and prints the absolute path when it does. If the image is absent, it reports the problem on stderr and exits with status 1 instead of printing a path.
+`main.ts` does a deliberately small job. It works out where its sibling `entry.jpg` should be, checks that the file exists, and prints the absolute path when it does. If the image is absent, it reports the problem on stderr and exits with status 1 instead of printing a path, so a missing file can never be mistaken for success.

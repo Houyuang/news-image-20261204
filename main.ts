@@ -1,38 +1,46 @@
-// Entry locator for the 2026-12-04 news image submission.
+// Entry point for this submission.
 //
-// The artwork lives beside this script as entry.jpg. Running the
-// program confirms that file is present and reports where it is.
+// The whole job here is deliberately narrow: locate the artwork that
+// ships alongside this file, confirm it really is there, and hand its
+// absolute path to whoever ran the script. Nothing is copied, opened
+// for editing, or transformed — presence is the only question.
 
-import { dirname, fromFileUrl, join } from "jsr:@std/path";
+import { stat } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const IMAGE_NAME = "entry.jpg";
+// Anchor everything to this module's own location. Using the caller's
+// working directory would give a different (and wrong) answer whenever
+// the script is invoked from somewhere else, so it is never consulted.
+const moduleFile = fileURLToPath(import.meta.url);
+const moduleDir = dirname(moduleFile);
 
-// Resolve the folder that holds this script, then point at the image.
-function resolveImageLocation(): string {
-  const folder = dirname(fromFileUrl(import.meta.url));
-  return join(folder, IMAGE_NAME);
-}
+// The artwork always lives next to the script, under this fixed name.
+const artworkPath = join(moduleDir, "entry.jpg");
 
-async function run(): Promise<void> {
-  const target = resolveImageLocation();
-
-  let found = false;
+async function confirmArtwork(): Promise<void> {
+  // stat() both proves existence and describes what sits at the path,
+  // which lets one call answer the two questions this script cares
+  // about: is something there, and is that something a plain file?
+  let details;
   try {
-    const details = await Deno.stat(target);
-    found = details.isFile;
+    details = await stat(artworkPath);
   } catch {
-    found = false;
+    // A failed stat here means we cannot vouch for the file at all,
+    // so report it as missing rather than guessing at the cause.
+    console.error(`error: artwork not found at ${artworkPath}`);
+    process.exit(1);
   }
 
-  if (!found) {
-    // Fail loudly so a missing artwork file is never mistaken for success.
-    console.error(`Error: expected the entry image at ${target}, but it was not found there.`);
-    Deno.exit(1);
+  if (!details.isFile()) {
+    // A directory (or anything else) bearing the right name still
+    // leaves the submission without its artwork, so it fails too.
+    console.error(`error: expected a regular file at ${artworkPath}`);
+    process.exit(1);
   }
 
-  console.log(target);
+  // Success is signalled by the path itself, on stdout, nothing more.
+  console.log(artworkPath);
 }
 
-if (import.meta.main) {
-  await run();
-}
+await confirmArtwork();
