@@ -1,18 +1,18 @@
-# Submission notes
+# Notes on this submission
 
-## Pool
+## Which pool this belongs to
 
-- Pool slug: `news-image-20261204`
-- Theme: the news in one image — a single picture summing up the world news of 2026-12-04, with no supporting text.
+- Pool: `news-image-20261204`
+- Brief, in short: “news in one image” — condense the world news of 2026-12-04 into one single picture, with no text inside the artwork to help it along.
 
-## The entry
+## What was submitted
 
-The entry itself is `entry.jpg`: a huge AI chip hovering over dark water, split down the middle by a jagged crack in the shape of a lightning bolt. On the blue side sits the US Capitol with gavels tumbling away; on the red side, a Chinese skyline of pagodas with lanterns drifting upward. The two halves together evoke the widening Pacific divide around artificial intelligence and US security. The artwork contains no lettering, no logos, and no depiction of any real person, and it is an original piece.
+The submission itself is the file `entry.jpg`. It depicts a giant AI chip hanging over dark water, torn down the middle by a lightning-shaped fracture. The blue half holds the US Capitol while gavels fall away from it; the red half holds a Chinese skyline built from pagodas while lanterns float upward. Set side by side, the halves suggest the widening divide across the Pacific concerning artificial intelligence and US security. The piece is original work, and it includes no lettering, no logos, and no portrayal of any real person.
 
-## Review status
+## Where review stands
 
-The entry went through QC review and passed. Review confirmed that the story reads from the visuals alone, the work is original, and the image carries no text, no logos, and no likeness of a real person.
+QC review is complete and the entry passed. The reviewers confirmed three things: the story comes across from the imagery alone, the artwork is original, and it contains no text, no logos, and no real person's likeness.
 
-## Running it
+## How the entry is run
 
-The runner is `main.ts`, executed by the grader as `node main.ts` on Node 22 using only the Node standard library. It resolves `entry.jpg` relative to its own location, checks that the file exists and is a regular file, prints the absolute path on success, and otherwise reports the problem on stderr and exits with code 1. Only the runner targets Node 22 — the entry image itself is unchanged.
+The grader runs the small checker in `main.ts` with `node main.ts` on Node 22, using nothing beyond the Node standard library. The checker works out its own folder from its module URL, looks for `entry.jpg` alongside itself, confirms the file exists and is a regular file, and prints the absolute path when everything is in order; when it is not, the problem is reported on stderr and the process exits with code 1. The Node 22 requirement applies only to this runner — the entry image itself is unchanged.

@@ -1,36 +1,36 @@
-// Runner for the news-image-20261204 entry (Node 22, standard
-// library only).
+// Entry checker for news-image-20261204 — runs on Node 22 and
+// relies solely on the Node standard library.
 //
-// Its single responsibility: confirm that the submitted artwork,
-// entry.jpg, sits in the same folder as this script, and report the
-// artwork's absolute path on stdout. The image is never read into
-// memory, copied, or modified — this is purely a presence check, and
-// a missing or non-file entry is reported on stderr with exit code 1.
+// What it does, in brief: find entry.jpg in the same directory as
+// this file, make sure it is really there and really a file, then
+// print where it lives. The picture itself is left completely
+// alone — nothing here opens, copies, or alters it. When the check
+// fails, the reason goes to stderr and the process exits with 1.
 
 import { existsSync, statSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-// Derive this script's own folder from its module URL. Resolving
-// against the process working directory instead would break whenever
-// the script is launched from a different directory.
-const here = dirname(fileURLToPath(import.meta.url));
+// Anchor everything to this module's own location. Using
+// import.meta.url keeps the lookup correct no matter which
+// directory the caller happens to run the command from.
+const ownDir = dirname(fileURLToPath(import.meta.url));
 
-// The artwork's expected location: right beside this file.
-const imagePath = resolve(here, "entry.jpg");
+// entry.jpg is expected to sit right next to this script.
+const entryPath = join(ownDir, "entry.jpg");
 
-// Bail out early when nothing exists at the expected location.
-if (!existsSync(imagePath)) {
-  console.error(`missing entry image: ${imagePath}`);
+// First failure mode: nothing exists at the expected path at all.
+if (!existsSync(entryPath)) {
+  console.error(`entry image is missing: ${entryPath}`);
   process.exit(1);
 }
 
-// Something is there — make sure it is an ordinary file rather than,
-// say, a directory that happens to carry the same name.
-if (!statSync(imagePath).isFile()) {
-  console.error(`not a regular file: ${imagePath}`);
+// Second failure mode: something is there, but it is not an
+// ordinary file — a folder named entry.jpg would land here.
+if (!statSync(entryPath).isFile()) {
+  console.error(`entry image is not a regular file: ${entryPath}`);
   process.exit(1);
 }
 
-// All checks passed: hand the caller the absolute path.
-console.log(imagePath);
+// Success: report the artwork's absolute path on stdout.
+console.log(entryPath);

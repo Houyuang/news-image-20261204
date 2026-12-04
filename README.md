@@ -4,20 +4,20 @@
 [![rank](https://make.fun/badge/news-image-20261204/Houyuang/news-image-20261204/rank.svg)](https://make.fun/bounty/news-image-20261204)
 [![reward](https://make.fun/badge/news-image-20261204/Houyuang/news-image-20261204/reward.svg)](https://make.fun/bounty/news-image-20261204)
 
-## What this is
+## About this entry
 
-Rather than explaining the day's news in prose, this submission lets one editorial image carry the whole story by itself.
+This submission takes a different route from a written news summary: a single editorial image is asked to tell the day's story on its own, with no accompanying explanation inside the artwork.
 
-The picture presents a giant AI chip floating over a dark ocean, torn apart by a jagged, lightning-shaped split. The blue half bears the US Capitol, with gavels falling away from it. The red half carries a Chinese skyline of pagodas, with lanterns rising into the sky above.
+The image shows an enormous AI chip suspended above a dark sea, split in two by a jagged crack shaped like a lightning bolt. Its blue side carries the US Capitol, with gavels dropping away from it; its red side carries a Chinese skyline of pagodas, with lanterns climbing into the sky.
 
-Taken as a whole, the split chip stands for the growing trans-Pacific divide over artificial intelligence and American security. The image contains no text at all — the tension between its two halves is the message.
+Read together, the two halves of the broken chip point to the deepening trans-Pacific rift over artificial intelligence and American security. There is no text anywhere in the picture — the stand-off between the halves is itself the story.
 
 ## How to run
 
-You need Node 22. From the directory containing this README, run:
+Node 22 is required. From the folder that contains this README, run:
 
 ```sh
 node main.ts
 ```
 
-The script looks for the artwork file `entry.jpg` in its own folder, confirms it is there, and prints that file's absolute path to standard output.
+That command starts the checker in `main.ts`, which looks for the artwork `entry.jpg` in its own folder, verifies the file is present, and prints the file's absolute path to standard output.
