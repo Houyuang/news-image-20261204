@@ -1,46 +1,36 @@
-// Entry point for this submission.
+// Runner for the news-image-20261204 entry (Node 22, standard
+// library only).
 //
-// The whole job here is deliberately narrow: locate the artwork that
-// ships alongside this file, confirm it really is there, and hand its
-// absolute path to whoever ran the script. Nothing is copied, opened
-// for editing, or transformed — presence is the only question.
+// Its single responsibility: confirm that the submitted artwork,
+// entry.jpg, sits in the same folder as this script, and report the
+// artwork's absolute path on stdout. The image is never read into
+// memory, copied, or modified — this is purely a presence check, and
+// a missing or non-file entry is reported on stderr with exit code 1.
 
-import { stat } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { existsSync, statSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-// Anchor everything to this module's own location. Using the caller's
-// working directory would give a different (and wrong) answer whenever
-// the script is invoked from somewhere else, so it is never consulted.
-const moduleFile = fileURLToPath(import.meta.url);
-const moduleDir = dirname(moduleFile);
+// Derive this script's own folder from its module URL. Resolving
+// against the process working directory instead would break whenever
+// the script is launched from a different directory.
+const here = dirname(fileURLToPath(import.meta.url));
 
-// The artwork always lives next to the script, under this fixed name.
-const artworkPath = join(moduleDir, "entry.jpg");
+// The artwork's expected location: right beside this file.
+const imagePath = resolve(here, "entry.jpg");
 
-async function confirmArtwork(): Promise<void> {
-  // stat() both proves existence and describes what sits at the path,
-  // which lets one call answer the two questions this script cares
-  // about: is something there, and is that something a plain file?
-  let details;
-  try {
-    details = await stat(artworkPath);
-  } catch {
-    // A failed stat here means we cannot vouch for the file at all,
-    // so report it as missing rather than guessing at the cause.
-    console.error(`error: artwork not found at ${artworkPath}`);
-    process.exit(1);
-  }
-
-  if (!details.isFile()) {
-    // A directory (or anything else) bearing the right name still
-    // leaves the submission without its artwork, so it fails too.
-    console.error(`error: expected a regular file at ${artworkPath}`);
-    process.exit(1);
-  }
-
-  // Success is signalled by the path itself, on stdout, nothing more.
-  console.log(artworkPath);
+// Bail out early when nothing exists at the expected location.
+if (!existsSync(imagePath)) {
+  console.error(`missing entry image: ${imagePath}`);
+  process.exit(1);
 }
 
-await confirmArtwork();
+// Something is there — make sure it is an ordinary file rather than,
+// say, a directory that happens to carry the same name.
+if (!statSync(imagePath).isFile()) {
+  console.error(`not a regular file: ${imagePath}`);
+  process.exit(1);
+}
+
+// All checks passed: hand the caller the absolute path.
+console.log(imagePath);

@@ -4,20 +4,20 @@
 [![rank](https://make.fun/badge/news-image-20261204/Houyuang/news-image-20261204/rank.svg)](https://make.fun/bounty/news-image-20261204)
 [![reward](https://make.fun/badge/news-image-20261204/Houyuang/news-image-20261204/reward.svg)](https://make.fun/bounty/news-image-20261204)
 
-## About this submission
+## What this is
 
-This entry makes its point with a single editorial picture rather than with words.
+Rather than explaining the day's news in prose, this submission lets one editorial image carry the whole story by itself.
 
-The image shows an enormous AI chip hovering above a dark sea, ripped in two by a jagged crack shaped like a bolt of lightning. One side is blue and carries the US Capitol, with gavels tumbling down away from it. The other side is red and holds a Chinese skyline built around pagodas, with lanterns drifting upward into the air.
+The picture presents a giant AI chip floating over a dark ocean, torn apart by a jagged, lightning-shaped split. The blue half bears the US Capitol, with gavels falling away from it. The red half carries a Chinese skyline of pagodas, with lanterns rising into the sky above.
 
-Read together, the two halves speak to a widening divide across the Pacific, centred on artificial intelligence and American security. There is no lettering anywhere in the picture — the contrast between the halves does all of the talking.
+Taken as a whole, the split chip stands for the growing trans-Pacific divide over artificial intelligence and American security. The image contains no text at all — the tension between its two halves is the message.
 
-## Running
+## How to run
 
-From this folder, with Node 22 available, run:
+You need Node 22. From the directory containing this README, run:
 
 ```sh
 node main.ts
 ```
 
-The script checks that the artwork sitting beside it is present, and then prints the full absolute path to that file. The artwork itself is named `entry.jpg`.
+The script looks for the artwork file `entry.jpg` in its own folder, confirms it is there, and prints that file's absolute path to standard output.
